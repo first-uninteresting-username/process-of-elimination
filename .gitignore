@@ -11,3 +11,25 @@ devenv.local.yaml
 
 # Private design notes (design-exam skill)
 designs/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+*.bun-build
+
+# Test coverage
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local Claude Code settings
+.claude/settings.local.json

@@ -27,6 +27,24 @@
         };
       };
   });
+
+  # Nix patches Bun's ELF headers so it can run on any NixOS machine. Executables
+  # that `bun compile` makes from a patched Bun can't be shrunk, and only start on
+  # machines with the same /nix/store paths. So use the original binary instead.
+  # It needs the standard loader in /lib64: on NixOS, that means enabling nix-ld.
+  # Wrapping `bun` isn't enough, because `bun run` scripts skip the wrapper.
+  # Size bug: https://github.com/oven-sh/bun/issues/51337
+  # Bun keeps the /nix/store loader path on NixOS on purpose, so a fix for the size
+  # bug won't change that: https://github.com/oven-sh/bun/pull/29292
+  unpatchedBun =
+    pkgs.runCommand "bun-unpatched-${bun.version}" {
+      nativeBuildInputs = [pkgs.unzip];
+    } ''
+      mkdir -p $out/bin
+      unzip -j ${bun.passthru.sources.${pkgs.stdenv.hostPlatform.system}} '*/bun' -d $out/bin
+      chmod +x $out/bin/bun
+      ln -s bun $out/bin/bunx
+    '';
 in {
   packages = [
     pkgs.vtsls
@@ -36,7 +54,10 @@ in {
     enable = true;
     bun = {
       enable = true;
-      package = bun;
+      package =
+        if pkgs.stdenv.hostPlatform.isLinux
+        then unpatchedBun
+        else bun;
     };
     nodejs.enable = false;
     lsp.enable = false;
@@ -54,7 +75,10 @@ in {
       enable = true;
       excludes = ["\\.patch$"];
     };
-    check-json.enable = true;
+    check-json = {
+      enable = true;
+      excludes = ["tsconfig.json"];
+    };
     check-yaml.enable = true;
     alejandra.enable = true;
     bun-lint = {

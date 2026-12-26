@@ -1,0 +1,19 @@
+{
+  "name": "process-of-elimination",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "build": "bun compile --trim --outfile dist/poe"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "bin": {
+    "poe": "src/index.ts"
+  }
+}

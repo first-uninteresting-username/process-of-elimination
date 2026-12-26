@@ -59,6 +59,29 @@ or docstrings, never in executable code.
 - `README.md` is a template with placeholder comments. Keep its "AI usage"
   section honest if you contribute substantial work.
 
+## Bun
+
+This project is a command-line tool written in TypeScript. The entry point is
+`src/index.ts`. Use Bun instead of Node.js:
+
+- `bun <file>` instead of `node <file>` or `ts-node <file>`
+- `bun test` instead of `jest` or `vitest`; import from `bun:test`
+- `bun check` instead of `tsc --noEmit`. It reads `tsconfig.json`; pass a file
+  to check only that file and what it imports.
+- `bun build` instead of `webpack` or `esbuild`
+- `bun install` instead of `npm install`, `yarn install`, or `pnpm install`
+- `bun run <script>` instead of `npm run <script>`
+- `bunx <package> <command>` instead of `npx <package> <command>`
+
+Prefer built-in APIs over dependencies:
+
+- `Bun.file` over `node:fs`'s `readFile`/`writeFile`
+- `` Bun.$`ls` `` instead of `execa`
+- `bun:sqlite` instead of `better-sqlite3`
+- Bun loads `.env` automatically, so don't use `dotenv`.
+
+For API details, read the docs in `node_modules/bun-types/docs/**.mdx`.
+
 ## Working approach
 
 - Read the relevant code and any more specific `AGENTS.md` instructions before
