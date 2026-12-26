@@ -4,9 +4,10 @@
 // Explanation from https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
 
 export function shuffleArray<T>(list: T[]): T[] {
-  for (let i = list.length - 1; i > 0; i--) {
+  let l = [...list];
+  for (let i = l.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j]!, list[i]!];
+    [l[i], l[j]] = [l[j]!, l[i]!];
   }
-  return list;
+  return l;
 }

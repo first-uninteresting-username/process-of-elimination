@@ -29,12 +29,27 @@ if (values.data !== undefined) {
 let items: string[] = [];
 for (const line of data.split("\n")) {
   for (const item of line.split(",")) {
-    items.push(item);
+    if (item !== "") {
+      items.push(item);
+    }
   }
 }
 
+if (items.length === 0) {
+  console.error("no data to work with");
+  process.exit(1);
+}
 while (items.length > 1) {
   const rand = shuffleArray(items);
   for (const item of rand) {
+    if (items.length === 1) {
+      break;
+    }
+    if (confirm(`Delete ${item}?`)) {
+      items.splice(items.indexOf(item), 1);
+    }
   }
 }
+
+console.log(`You chose ${items[0]}`);
+process.exit(0);
