@@ -1,26 +1,40 @@
 import { parseArgs } from "util";
+import { shuffleArray } from "./rand";
 
 const { values } = parseArgs({
-  args: Bun.argv.slice(),
+  args: Bun.argv.slice(2),
   options: {
     data: { type: "string", short: "d" },
-    data_file: { type: "string", short: "f" },
+    file: { type: "string", short: "f" },
   },
   allowPositionals: false,
 });
 
 let data: string;
 
-if (values.data === undefined && values.data_file === undefined) {
-  console.error("no data to work with");
-  process.exit(1);
-} else if (values.data !== undefined) {
+if (values.data !== undefined) {
   data = values.data;
-} else if (values.data_file !== undefined) {
-  const file = Bun.file(values.data_file);
+} else if (values.file !== undefined) {
+  const file = Bun.file(values.file);
   if ((await file.exists()) === false) {
-    console.error(`file ${values.data_file} does not exist`);
+    console.error(`file ${values.file} does not exist`);
     process.exit(1);
   }
   data = await file.text();
+} else {
+  console.error("no data to work with");
+  process.exit(1);
+}
+
+let items: string[] = [];
+for (const line of data.split("\n")) {
+  for (const item of line.split(",")) {
+    items.push(item);
+  }
+}
+
+while (items.length > 1) {
+  const rand = shuffleArray(items);
+  for (const item of rand) {
+  }
 }
