@@ -1,25 +1,10 @@
-# template
+# process-of-elimination
 
-<!-- One sentence: what this is, written for someone who has never heard of it. -->
-
-A template repository
-
-<!-- Hero screenshot / GIF / photo of the project in action. -->
+A CLI tool that lets you perform process of elimination on any CSV data.
 
 ![screenshot](docs/screenshot.png)
 
-**[Try it here](https://example.com)** <!-- Live demo link: not the repo, not localhost. -->
-
-## About
-
-<!--
-- What is it and what does it do?
-- Why did you make it? What problem does it solve for you?
--->
-
 ## Features
-
-<!-- 3–7 specific bullets a reviewer could verify in the demo. -->
 
 -
 -
@@ -27,7 +12,11 @@ A template repository
 
 ## Usage
 
-<!-- How someone uses the project once it's running. Include controls for games. -->
+Download the binary for your system from releases, put it on your $PATH.
+
+```bash
+poe
+```
 
 ## Running locally
 
@@ -53,14 +42,12 @@ devenv shell
 
 ## AI usage
 
-<!-- Be honest: what (if anything) AI was used for, and roughly how much. -->
-
 - `AGENTS.md` is AI written
 - `devenv.nix` is AI written
 
 ## Credits
 
-<!-- People who helped, libraries you leaned on, asset packs you used. -->
+- [Wikipedia article on Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle)
 
 ## License
 

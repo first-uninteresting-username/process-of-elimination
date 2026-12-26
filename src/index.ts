@@ -1,14 +1,48 @@
 import { parseArgs } from "util";
 import { shuffleArray } from "./rand";
+import { version } from "../package.json";
 
-const { values } = parseArgs({
-  args: Bun.argv.slice(2),
-  options: {
-    data: { type: "string", short: "d" },
-    file: { type: "string", short: "f" },
-  },
-  allowPositionals: false,
-});
+const help = `Interactively choose one item from CSV list.
+
+Usage: poe [FLAG]
+
+Flags:
+  -d, --data      Comma separated list of items
+  -f, --file      CSV file containing items
+  -h, --help      Print help
+  -v, --version   Print version`;
+
+function parseFlags() {
+  try {
+    return parseArgs({
+      args: Bun.argv.slice(2),
+      options: {
+        data: { type: "string", short: "d" },
+        file: { type: "string", short: "f" },
+        help: { type: "boolean", short: "h" },
+        version: { type: "boolean", short: "v" },
+      },
+      allowPositionals: false,
+      strict: true,
+    }).values;
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    console.error(`\n${help}`);
+    process.exit(2);
+  }
+}
+
+const values = parseFlags();
+
+if (values.help) {
+  console.log(help);
+  process.exit(0);
+}
+
+if (values.version) {
+  console.log(`${version} (process-of-elimination)`);
+  process.exit(0);
+}
 
 let data: string;
 
