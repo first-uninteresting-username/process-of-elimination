@@ -48,6 +48,7 @@
 in {
   packages = [
     pkgs.vtsls
+    pkgs.yaml-language-server
   ];
 
   languages.javascript = {

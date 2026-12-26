@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - v*
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - system: ubuntu-latest
+            executable: poe-linux-x86-64
+          - system: ubuntu-26.04-arm
+            executable: poe-linux-aarch64
+          - system: windows-latest
+            executable: poe-windows-x86-64.exe
+          - system: windows-11-arm
+            executable: poe-windows-aarch64.exe
+          - system: macos-latest
+            executable: poe-macos-aarch64
+    runs-on: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun compile --trim --outfile dist/${{matrix.executable}}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{matrix.executable}}
+          path: dist/${{matrix.executable}}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
