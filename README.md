@@ -8,7 +8,7 @@ A CLI tool that lets you perform process of elimination on any CSV data.
 
 - Shuffling based on the Fisher–Yates algorithm
 - Bun compile based builds
-- Versions for all major operating systems (untested)
+- CI builds for Linux and MacOS
 
 ## Usage
 

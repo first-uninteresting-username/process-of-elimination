@@ -14,10 +14,6 @@ jobs:
             executable: poe-linux-x86-64
           - system: ubuntu-26.04-arm
             executable: poe-linux-aarch64
-          - system: windows-latest
-            executable: poe-windows-x86-64.exe
-          - system: windows-11-arm
-            executable: poe-windows-aarch64.exe
           - system: ubuntu-latest
             executable: poe-macos-aarch64
     runs-on: ${{ matrix.system }}
