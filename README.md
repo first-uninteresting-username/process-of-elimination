@@ -18,13 +18,15 @@ Download the binary for your system from releases, put it on your $PATH.
 poe --help
 Interactively choose one item from CSV list.
 
-Usage: poe [FLAG]
+Usage: poe (-d <data> | -f <file>)
 
 Flags:
   -d, --data      Comma separated list of items
   -f, --file      CSV file containing items
   -h, --help      Print help
   -v, --version   Print version
+
+If both -f and -d are passed, -d takes priority.
 ```
 
 ## Running locally

@@ -2,15 +2,19 @@ import { parseArgs } from "util";
 import { shuffleArray } from "./rand";
 import { version } from "../package.json";
 
-const help = `Interactively choose one item from CSV list.
-
-Usage: poe [FLAG]
+const usage = `Usage: poe (-d <data> | -f <file>)
 
 Flags:
   -d, --data      Comma separated list of items
   -f, --file      CSV file containing items
   -h, --help      Print help
-  -v, --version   Print version`;
+  -v, --version   Print version
+
+If both -f and -d are passed, -d takes priority.`;
+
+const help = `Interactively choose one item from CSV list.
+
+${usage}`;
 
 function parseFlags() {
   try {
@@ -28,7 +32,7 @@ function parseFlags() {
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     console.error(`\n${help}`);
-    process.exit(2);
+    process.exit(1);
   }
 }
 
@@ -57,6 +61,7 @@ if (values.data !== undefined) {
   data = await file.text();
 } else {
   console.error("no data to work with");
+  console.error(usage);
   process.exit(1);
 }
 
